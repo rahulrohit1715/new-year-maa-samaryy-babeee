@@ -2,187 +2,329 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Happy New Year, Mut Samaryy 🎆</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Happy Anniversary & New Year, Mut Samaryy 🎆</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600;700&family=Playfair+Display:wght@700;900&family=Noto+Sans+Khmer:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --pink:#ff8ec4;
-    --gold:#ffd98a;
-    --ink:#f7ecff;
+  :root {
+    --pink: #ff75a0;
+    --gold: #ffd166;
+    --light-pink: #ffb8d2;
+    --bg-dark: #0a0518;
   }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html,body{min-height:100%;}
-  body{
-    font-family:'Quicksand',sans-serif;
-    color:var(--ink);
-    background:radial-gradient(120% 80% at 50% 0%, #241148 0%, #140a2e 45%, #07040f 100%) fixed;
-    overflow-x:hidden;
-    -webkit-tap-highlight-color:transparent;
-  }
-
-  /* ---------- canvases ---------- */
-  #sky,#fw{position:fixed;inset:0;width:100%;height:100%;display:block;}
-  #sky{z-index:1;}
-  #fw{z-index:2;pointer-events:none;}
-
-  /* ---------- music fab ---------- */
-  .fab{
-    position:fixed;top:14px;right:14px;z-index:30;
-    width:46px;height:46px;border-radius:50%;
-    border:1px solid rgba(255,255,255,.25);
-    background:rgba(255,255,255,.08);
-    backdrop-filter:blur(10px);
-    color:#fff;font-size:1.05rem;cursor:pointer;
-    transition:transform .2s, background .3s;
-  }
-  .fab:active{transform:scale(.92);}
-  .fab.on{background:rgba(255,142,196,.35);border-color:rgba(255,142,196,.7);}
-
-  /* ---------- gate / countdown ---------- */
-  #gate{
-    position:fixed;inset:0;z-index:20;
-    display:flex;align-items:center;justify-content:center;
-    padding:24px;text-align:center;
-    background:radial-gradient(90% 70% at 50% 40%, #2a1552 0%, #120a28 55%, #06030d 100%);
-    transition:opacity .9s ease, visibility .9s ease;
-  }
-  #gate.hide{opacity:0;visibility:hidden;pointer-events:none;}
-
-  .gate-inner{max-width:520px;width:100%;}
-
-  .eyebrow{
-    font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;
-    color:#c9a8ff;opacity:.85;margin-bottom:10px;
-  }
-  .gate-title{
-    font-family:'Playfair Display',serif;font-weight:900;
-    font-size:clamp(1.9rem,8vw,3rem);line-height:1.05;
-    background:linear-gradient(180deg,#ffffff,#ffd7ea 45%,#ff9cc9);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 0 20px rgba(255,140,190,.6));
-  }
-  .gate-title span{display:inline-block;}
-
-  .countdown{
-    display:flex;justify-content:center;gap:10px;
-    margin:26px 0 26px;flex-wrap:wrap;
-  }
-  .cd{
-    min-width:68px;padding:12px 8px;border-radius:16px;
-    background:rgba(255,255,255,.06);
-    border:1px solid rgba(255,255,255,.14);
-    backdrop-filter:blur(10px);
-  }
-  .cd span{
-    display:block;font-size:1.7rem;font-weight:700;
-    font-variant-numeric:tabular-nums;
-    color:#fff;text-shadow:0 0 18px rgba(255,150,200,.8);
-  }
-  .cd small{
-    display:block;margin-top:2px;font-size:.66rem;
-    letter-spacing:.16em;text-transform:uppercase;color:#b9a4d9;
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+  
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    background-color: var(--bg-dark);
+    font-family: 'Quicksand', sans-serif;
+    color: #fff;
+    overflow-x: hidden;
   }
 
-  #openBtn{
-    font-family:'Quicksand',sans-serif;font-weight:700;font-size:1rem;
-    padding:15px 30px;border:none;border-radius:999px;cursor:pointer;
-    color:#2a0d20;
-    background:linear-gradient(135deg,#ffd98a,#ff9ecb 55%,#ff7ab8);
-    box-shadow:0 12px 34px rgba(255,120,180,.45);
-    transition:transform .2s, box-shadow .2s;
+  /* Fixed background starry canvas */
+  #sky, #fw {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: block;
   }
-  #openBtn:active{transform:scale(.96);box-shadow:0 6px 18px rgba(255,120,180,.4);}
+  #sky { z-index: 1; }
+  #fw { z-index: 2; pointer-events: none; }
 
-  .hint{margin-top:16px;font-size:.85rem;color:#b9a4d9;opacity:.85;}
+  /* Music toggle FAB */
+  .music-btn {
+    position: fixed;
+    top: 16px; right: 16px;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(20, 10, 35, 0.7);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 4px 15px rgba(255, 117, 160, 0.3);
+    transition: transform 0.2s;
+  }
+  .music-btn:active { transform: scale(0.9); }
 
-  /* ---------- party / wish ---------- */
-  #party{
-    position:relative;z-index:5;
-    max-width:620px;margin:0 auto;
-    padding:70px 18px 90px;
-    text-align:center;
-    opacity:0;visibility:hidden;
-    transition:opacity 1s ease .2s, visibility 1s ease .2s;
-  }
-  #party.show{opacity:1;visibility:visible;}
-
-  .party h1{
-    font-family:'Playfair Display',serif;font-weight:900;
-    font-size:clamp(2rem,9vw,3.6rem);line-height:1.04;
-    background:linear-gradient(180deg,#ffffff,#ffe0ee 40%,#ff9cc9);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 0 26px rgba(255,130,190,.75));
-  }
-  .name{
-    font-family:'Dancing Script',cursive;
-    font-size:clamp(2rem,9vw,3.2rem);
-    color:var(--gold);
-    filter:drop-shadow(0 0 22px rgba(255,217,138,.7));
-    display:block;margin-top:6px;
-  }
-  .nicknames{
-    margin-top:14px;font-size:.95rem;color:#ffb8d8;letter-spacing:.02em;
-  }
-  .nicknames b{color:#fff;font-weight:700;}
-
-  .lead{
-    margin:26px auto 6px;max-width:520px;
-    font-size:1rem;line-height:1.85;color:#e8dcff;
+  /* ================== GATE / ENVELOPE (INTERACTIVE COVER) ================== */
+  #gate {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(circle at center, #241147 0%, #0d061c 100%);
+    cursor: pointer;
+    transition: opacity 0.5s ease, transform 0.5s ease;
   }
 
-  .card{
-    text-align:left;
-    background:rgba(255,255,255,.06);
-    border:1px solid rgba(255,255,255,.13);
-    backdrop-filter:blur(12px);
-    border-radius:20px;
-    padding:20px 22px;margin:14px 0;
-    opacity:0;transform:translateY(26px);
-    transition:opacity .8s ease, transform .8s ease;
-    box-shadow:0 10px 34px rgba(0,0,0,.28);
+  .gate-header {
+    text-align: center;
+    margin-bottom: 25px;
+    pointer-events: none;
   }
-  .card.in{opacity:1;transform:none;}
-  .card h3{
-    font-family:'Dancing Script',cursive;
-    font-size:1.5rem;color:#ffd98a;margin-bottom:8px;
-    filter:drop-shadow(0 0 12px rgba(255,217,138,.45));
+  .gate-tag {
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
   }
-  .card p{font-size:.96rem;line-height:1.8;color:#e6dcff;}
-  .kh{font-family:'Noto Sans Khmer',sans-serif;line-height:2;}
-
-  .sign{
-    font-family:'Dancing Script',cursive;font-size:1.7rem;
-    color:#ff9ecb;margin-top:28px;
-    filter:drop-shadow(0 0 16px rgba(255,140,190,.6));
-  }
-  .ps{font-size:.82rem;color:#b9a4d9;margin-top:10px;font-style:italic;}
-
-  .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px;}
-  .actions button{
-    font-family:'Quicksand',sans-serif;font-weight:700;font-size:.9rem;
-    padding:13px 22px;border-radius:999px;cursor:pointer;
-    border:1px solid rgba(255,255,255,.22);
-    background:rgba(255,255,255,.08);
-    backdrop-filter:blur(10px);
-    color:#fff;
-    transition:transform .2s, background .3s;
-  }
-  .actions button:active{transform:scale(.95);}
-  .actions button.primary{
-    border:none;color:#2a0d20;
-    background:linear-gradient(135deg,#ffd98a,#ff9ecb);
-    box-shadow:0 10px 28px rgba(255,120,180,.4);
-  }
-  .toast{
-    min-height:1.4em;margin-top:14px;font-size:.85rem;color:#ffb8d8;
-    transition:opacity .4s;
+  .gate-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 6.5vw, 2.7rem);
+    background: linear-gradient(135deg, #fff, #ffb8d2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
-  @media (prefers-reduced-motion: reduce){
-    *{animation:none !important;transition:none !important;}
+  /* Cute Animated Envelope */
+  .envelope-box {
+    position: relative;
+    width: 250px;
+    height: 170px;
+    background: linear-gradient(145deg, #ff6b95, #e04374);
+    border-radius: 14px;
+    box-shadow: 0 15px 35px rgba(224, 67, 116, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transform: translateY(0);
+    animation: floatEnvelope 3s ease-in-out infinite;
+  }
+  @keyframes floatEnvelope {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .envelope-seal {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: #ffd166;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    border: 3px solid #fff;
+    animation: pulseHeart 1.4s ease-in-out infinite;
+  }
+  @keyframes pulseHeart {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+  }
+
+  .open-cta-btn {
+    margin-top: 30px;
+    padding: 14px 34px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #3b0d1e;
+    background: linear-gradient(135deg, #ffd166, #ff8fae);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(255, 117, 160, 0.5);
+    transition: transform 0.2s;
+  }
+  .open-cta-btn:active { transform: scale(0.94); }
+
+  .gate-note {
+    margin-top: 15px;
+    font-size: 0.85rem;
+    color: #e5b3cb;
+    opacity: 0.9;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  /* ================== MAIN WISH / PARTY SECTION ================== */
+  #party {
+    position: relative;
+    z-index: 10;
+    display: none; /* Shown via JS */
+    opacity: 0;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 60px 18px 100px;
+    text-align: center;
+    transition: opacity 0.8s ease;
+  }
+  #party.show {
+    opacity: 1;
+  }
+
+  .anniv-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 50px;
+    background: rgba(255, 209, 102, 0.15);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.82rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .main-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.1rem, 7.5vw, 3.4rem);
+    line-height: 1.15;
+    background: linear-gradient(180deg, #fff 0%, #ffc4db 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 20px rgba(255,117,160,0.6));
+  }
+
+  .her-name {
+    display: block;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.4rem, 9vw, 3.8rem);
+    color: var(--gold);
+    margin-top: 4px;
+    filter: drop-shadow(0 0 16px rgba(255, 209, 102, 0.7));
+  }
+
+  .nicknames-strip {
+    margin: 14px 0 25px;
+    font-size: 1rem;
+    color: var(--light-pink);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .nicknames-strip span {
+    background: rgba(255,255,255,0.08);
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .lead-text {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #f1e4fb;
+    margin-bottom: 25px;
+  }
+
+  /* Love Wish Cards */
+  .card {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 22px;
+    padding: 24px 20px;
+    margin: 18px 0;
+    text-align: left;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .card.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .card-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.7rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p {
+    font-size: 0.96rem;
+    line-height: 1.85;
+    color: #ede2f8;
+  }
+
+  /* Khmer message card styling */
+  .khmer-text {
+    font-family: 'Noto Sans Khmer', sans-serif;
+    font-size: 1.05rem;
+    line-height: 2.1;
+    color: #ffe8f2;
+    background: rgba(255, 117, 160, 0.12);
+    padding: 14px 16px;
+    border-radius: 14px;
+    border-left: 3px solid var(--pink);
+    margin-bottom: 10px;
+  }
+
+  .signature-area {
+    margin-top: 40px;
+    text-align: center;
+  }
+  .sign-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.3rem;
+    color: var(--pink);
+    filter: drop-shadow(0 0 12px rgba(255,117,160,0.5));
+  }
+  .sign-subtitle {
+    font-size: 0.88rem;
+    color: #c9b4e4;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* Interactive Buttons at bottom */
+  .actions-group {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 32px;
+  }
+  .btn-action {
+    padding: 14px 24px;
+    border-radius: 50px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .btn-action:active { transform: scale(0.95); }
+  .btn-action.gold {
+    background: linear-gradient(135deg, #ffd166, #ff75a0);
+    border: none;
+    color: #2b0b18;
+    box-shadow: 0 8px 24px rgba(255, 117, 160, 0.4);
+  }
+
+  .toast-msg {
+    min-height: 24px;
+    margin-top: 14px;
+    font-size: 0.88rem;
+    color: var(--gold);
   }
 </style>
 </head>
@@ -191,496 +333,373 @@
 <canvas id="sky"></canvas>
 <canvas id="fw"></canvas>
 
-<button id="musicBtn" class="fab" aria-label="Toggle music">🎵</button>
+<!-- Music control -->
+<button class="music-btn" id="musicBtn" aria-label="Toggle music">🎵</button>
 
-<!-- ================= GATE ================= -->
-<section id="gate">
-  <div class="gate-inner">
-    <p class="eyebrow">A new year is on its way</p>
-    <h1 class="gate-title">New Year <span id="yearLabel">2026</span></h1>
-
-    <div class="countdown" id="countdown">
-      <div class="cd"><span id="cd-d">00</span><small>days</small></div>
-      <div class="cd"><span id="cd-h">00</span><small>hours</small></div>
-      <div class="cd"><span id="cd-m">00</span><small>mins</small></div>
-      <div class="cd"><span id="cd-s">00</span><small>secs</small></div>
-    </div>
-
-    <button id="openBtn">Open your New Year wish 💌</button>
-    <p class="hint">For Mut Samaryy, from Rahul — tap anywhere to launch fireworks</p>
+<!-- ================= 1. THE INTERACTIVE OPENING GATE ================= -->
+<div id="gate" onclick="openWish(event)">
+  <div class="gate-header">
+    <p class="gate-tag">A Special Gift for You</p>
+    <h1 class="gate-title">To Mut Samaryy 💌</h1>
   </div>
-</section>
 
-<!-- ================= PARTY ================= -->
+  <div class="envelope-box">
+    <div class="envelope-seal">💖</div>
+  </div>
+
+  <button class="open-cta-btn" id="openBtn" onclick="openWish(event)">Tap to Open My Heart ✨</button>
+  <p class="gate-note">Happy Anniversary & New Year, oun somlanh 🌸<br><small>(Tap anywhere to open)</small></p>
+</div>
+
+<!-- ================= 2. THE LOVE & NEW YEAR CELEBRATION ================= -->
 <main id="party">
-  <h1>Happy New Year,<span class="name">Mut Samaryy</span></h1>
-  <p class="nicknames">my <b>babee</b> · my <b>oun somlanh</b> · my <b>honeyy</b> · my <b>cutieee</b></p>
+  <div class="anniv-badge">💖 Our Happy Anniversary & New Year 🎆</div>
+  
+  <h1 class="main-headline">
+    Happy Anniversary & New Year
+    <span class="her-name">Mut Samaryy</span>
+  </h1>
 
-  <p class="lead">
-    The year is closing its eyes, and my heart is doing the one thing it does every single year —
-    choosing you, again, and again, and again.
+  <div class="nicknames-strip">
+    <span>My babee</span>
+    <span>Oun somlanh</span>
+    <span>Honeyy</span>
+    <span>Cutieee</span>
+  </div>
+
+  <p class="lead-text">
+    Today is our anniversary, and as we welcome this brand new year, I want you to know:
+    Every single kilometer between us only proves how unstoppable my love for you is.
   </p>
 
+  <!-- Card 1: Anniversary Love -->
   <div class="card">
-    <h3>💗 For love</h3>
+    <div class="card-title">💍 To My Forever, Babee</div>
     <p>
-      New year, same heart — still yours. Still smiling like an idiot when your name lights up my screen.
-      Still counting the miles and calling them small. Wherever this new year takes us, take my hand first.
+      Happy Anniversary, oun somlanh! Another chapter of choosing you, missing you, and loving you deeper every single day.
+      Distance only tests what was meant to last — and what we have is unbreakable. Thank you for filling my life with smiles, even through a screen.
     </p>
   </div>
 
+  <!-- Card 2: New Year & Success -->
   <div class="card">
-    <h3>✨ For your dreams</h3>
+    <div class="card-title">🌟 Success & Big Dreams for You</div>
     <p>
-      May this be the year the whole world finally sees what I’ve always seen in you. May every door open before you knock,
-      every exam bow quietly, every plan you whisper to me come true louder than you imagined.
-      Go shine, cutieee — I’ll be the loudest one cheering.
+      For this new year, honeyy, I wish you endless success in everything you set your mind to.
+      May your hard work turn into victories, may opportunities rush to your door, and may you shine brighter than any star tonight.
+      Never forget: I believe in you, always.
     </p>
   </div>
 
+  <!-- Card 3: Care & Health -->
   <div class="card">
-    <h3>🌤️ For your everyday</h3>
+    <div class="card-title">🌸 Care & Warmth for My Cutieee</div>
     <p>
-      May your mornings be soft, your coffee warm, your nights restful, and your phone never run out of battery
-      before my goodnight message arrives. Eat well, sleep early, wear a jacket when the wind forgets its manners.
-      Take care of yourself — you’re the only you I’ve got.
+      Please take the gentlest care of yourself for me. Eat your favorite meals on time, sleep well, and don’t stress your precious heart.
+      Whenever life feels heavy, close your eyes and remember: Rahul is right here holding your hand across the miles.
     </p>
   </div>
 
+  <!-- Card 4: Khmer Love Message -->
   <div class="card">
-    <h3>🌏 For us</h3>
+    <div class="card-title">🇰🇭 ពីបេះដូងរបស់ខ្ញុំ (From My Heart)</div>
+    <div class="khmer-text">
+      រីករាយខួបអនុស្សាវរីយ៍ និងរីករាយឆ្នាំថ្មី អូនសម្លាញ់ Mut Samaryy! សូមឱ្យឆ្នាំថ្មីនេះនាំមកនូវសុភមង្គល សុខភាពល្អ សំណាងល្អ និងភាពជោគជ័យគ្រប់ភារកិច្ច។ បងស្រលាញ់អូនរហូត!
+    </div>
     <p>
-      Distance is not the space between us — it’s just the room our love grows into.
-      One more year of good morning texts across time zones, of falling asleep on call,
-      of choosing each other on the ordinary days. That’s the only resolution on my list, honeyy.
+      <em>"Rik reay khub anussavory ning Rik reay chhnam thmey, oun somlanh Mut Samaryy! May this new year bring you limitless joy, good health, luck, and victory. I love you forever!"</em>
     </p>
   </div>
 
+  <!-- Card 5: Our Future -->
   <div class="card">
-    <h3>🇰🇭 For your heart</h3>
-    <p class="kh">
-      រីករាយឆ្នាំថ្មី អូនស្រលាញ់ — សូមឱ្យឆ្នាំថ្មីនេះនាំមកនូវសុភមង្គល សុខភាព និងសុបិន្តដ៏ស្រស់ស្អាតគ្រប់យ៉ាង។
-    </p>
-    <p style="margin-top:10px;">
-      <em>Rik reay chhnam thmey, oun srolanh</em> — Happy New Year, my love.
-      May this year bring you happiness, health, and every beautiful dream.
+    <div class="card-title">✈️ Until We Close the Distance</div>
+    <p>
+      This year brings us one year closer to the day there will be no more screen between us, no more time zones,
+      just me holding you tight and whispering "Happy Anniversary" in person. You are my home, honeyy.
     </p>
   </div>
 
-  <div class="sign">— Rahul, always 🤍</div>
-  <p class="ps">P.S. Tap the sky. Every firework is a wish I’m sending your way. 🎆</p>
-
-  <div class="actions">
-    <button class="primary" id="heartBtn">🎆 Send a heart firework</button>
-    <button id="moreBtn">🎇 Launch the sky</button>
+  <div class="signature-area">
+    <div class="sign-name">— Yours always, Rahul ❤️</div>
+    <div class="sign-subtitle">Forever your biggest supporter & your love</div>
   </div>
-  <p class="toast" id="toast"></p>
+
+  <div class="actions-group">
+    <button class="btn-action gold" onclick="sendHeartVolley(event)">💖 Send Heart Fireworks</button>
+    <button class="btn-action" onclick="sendSkyVolley(event)">🎆 Light Up the Sky</button>
+  </div>
+
+  <p class="toast-msg" id="toast"></p>
 </main>
 
+<!-- ================= 3. SCRIPTS ================= -->
 <script>
-/* =========================================================
-   1. SKY (static stars)
-   ========================================================= */
+/* Canvas setup */
 const sky = document.getElementById('sky');
+const fw = document.getElementById('fw');
 const sctx = sky.getContext('2d');
-let W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
-
-function resize(){
-  W = window.innerWidth;
-  H = window.innerHeight;
-  [sky, fw].forEach(c => {
-    c.width  = Math.floor(W * DPR);
-    c.height = Math.floor(H * DPR);
-    c.style.width  = W + 'px';
-    c.style.height = H + 'px';
-    c.getContext('2d').setTransform(DPR, 0, 0, DPR, 0, 0);
-  });
-  drawStars();
-}
-
-function drawStars(){
-  sctx.clearRect(0, 0, W, H);
-  const count = Math.min(190, Math.floor(W * H / 9000));
-  for (let i = 0; i < count; i++){
-    const x = Math.random() * W;
-    const y = Math.random() * H * 0.85;
-    const r = Math.random() * 1.3 + 0.25;
-    const a = Math.random() * 0.65 + 0.2;
-    sctx.beginPath();
-    sctx.arc(x, y, r, 0, Math.PI * 2);
-    sctx.fillStyle = `rgba(255,246,255,${a})`;
-    sctx.fill();
-    if (r > 1.05){
-      sctx.beginPath();
-      sctx.arc(x, y, r * 3.4, 0, Math.PI * 2);
-      sctx.fillStyle = `rgba(200,170,255,${a * 0.13})`;
-      sctx.fill();
-    }
-  }
-}
-
-/* =========================================================
-   2. FIREWORKS ENGINE
-   ========================================================= */
-const fw  = document.getElementById('fw');
 const ctx = fw.getContext('2d');
 
-const rockets   = [];
-const particles = [];
+let W = window.innerWidth;
+let H = window.innerHeight;
 
-const PALETTE = [
-  '#ff8ec4', '#ffd98a', '#ff6f9c', '#a78bfa',
-  '#7dd3fc', '#fca5a5', '#fde68a', '#f9a8d4', '#c4b5fd'
-];
-const pick = arr => arr[(Math.random() * arr.length) | 0];
+function resize() {
+  W = window.innerWidth;
+  H = window.innerHeight;
+  sky.width = W; sky.height = H;
+  fw.width = W; fw.height = H;
+  drawStars();
+}
+window.addEventListener('resize', resize);
 
-/* heart curve points (normalised) */
-function heartPoints(n){
-  const pts = [];
-  for (let i = 0; i < n; i++){
-    const t = (i / n) * Math.PI * 2;
-    const x = 16 * Math.pow(Math.sin(t), 3);
-    const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
-    pts.push({ x: x / 16, y: y / 16 });
+function drawStars() {
+  sctx.clearRect(0, 0, W, H);
+  const count = Math.min(180, Math.floor(W * H / 8000));
+  for (let i = 0; i < count; i++) {
+    const x = Math.random() * W;
+    const y = Math.random() * H;
+    const r = Math.random() * 1.3 + 0.3;
+    const a = Math.random() * 0.7 + 0.3;
+    sctx.beginPath();
+    sctx.arc(x, y, r, 0, Math.PI * 2);
+    sctx.fillStyle = `rgba(255,255,255,${a})`;
+    sctx.fill();
   }
-  return pts;
 }
 
-class Rocket{
-  constructor(x, targetY, heart){
-    this.x = x;
+/* Fireworks system */
+const rockets = [];
+const particles = [];
+const COLORS = ['#ff75a0', '#ffd166', '#ff8fae', '#89d4ff', '#d8b4fe', '#ffffff'];
+const pick = arr => arr[(Math.random() * arr.length) | 0];
+
+class Rocket {
+  constructor(x, targetY, isHeart) {
+    this.x = x || (W * 0.15 + Math.random() * W * 0.7);
     this.y = H + 10;
-    this.targetY = targetY;
-    this.vy = -(11 + Math.random() * 4.5);
-    this.vx = (Math.random() - 0.5) * 1.6;
-    this.color = pick(PALETTE);
-    this.heart = !!heart;
-    this.trail = [];
+    this.targetY = targetY || (H * 0.15 + Math.random() * H * 0.35);
+    this.vy = -(12 + Math.random() * 4);
+    this.vx = (Math.random() - 0.5) * 2;
+    this.color = pick(COLORS);
+    this.isHeart = !!isHeart;
     this.dead = false;
   }
-  update(){
-    this.trail.push({ x: this.x, y: this.y });
-    if (this.trail.length > 6) this.trail.shift();
-
+  update() {
     this.x += this.vx;
     this.y += this.vy;
-    this.vy += 0.11;                     // gravity
-
-    if (this.y <= this.targetY || this.vy >= -1.2){
+    this.vy += 0.12;
+    if (this.y <= this.targetY || this.vy >= -1) {
       this.explode();
       this.dead = true;
     }
   }
-  explode(){
-    const n = this.heart ? 78 : 84;
-    const baseSpeed = this.heart ? 3.1 : 3.6;
-
-    for (let i = 0; i < n; i++){
+  explode() {
+    const count = this.isHeart ? 60 : 70;
+    for (let i = 0; i < count; i++) {
       let vx, vy;
-      if (this.heart){
-        const pts = heartPoints(n);
-        const p = pts[i];
-        const spread = 3.0 + Math.random() * 0.5;
-        vx = p.x * spread;
-        vy = p.y * spread - 0.4;
+      if (this.isHeart) {
+        const t = (i / count) * Math.PI * 2;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+        vx = (hx / 16) * 3.5;
+        vy = (hy / 16) * 3.5;
       } else {
-        const ang = (i / n) * Math.PI * 2 + Math.random() * 0.1;
-        const sp  = baseSpeed * (0.45 + Math.random() * 0.8);
+        const ang = (i / count) * Math.PI * 2;
+        const sp = 2.5 + Math.random() * 3.5;
         vx = Math.cos(ang) * sp;
         vy = Math.sin(ang) * sp;
       }
       particles.push({
-        x: this.x, y: this.y, px: this.x, py: this.y,
+        x: this.x, y: this.y,
         vx, vy,
         life: 1,
-        decay: 0.008 + Math.random() * 0.012,
+        decay: 0.015 + Math.random() * 0.015,
         color: this.color,
-        size: 1.1 + Math.random() * 1.5,
-        sparkle: Math.random() < 0.22
+        size: 1.8 + Math.random() * 1.5
       });
     }
   }
-  draw(){
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.strokeStyle = this.color;
-    ctx.lineWidth = 2.2;
-    ctx.lineCap = 'round';
-    ctx.shadowBlur = 16;
-    ctx.shadowColor = this.color;
+  draw() {
     ctx.beginPath();
-    if (this.trail.length < 2){
-      ctx.moveTo(this.x, this.y);
-    } else {
-      ctx.moveTo(this.trail[0].x, this.trail[0].y);
-      for (let i = 1; i < this.trail.length; i++) ctx.lineTo(this.trail[i].x, this.trail[i].y);
-      ctx.lineTo(this.x, this.y);
-    }
-    ctx.stroke();
-    ctx.restore();
+    ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+    ctx.fillStyle = this.color;
+    ctx.shadowBlur = 10;
+    ctx.shadowColor = this.color;
+    ctx.fill();
+    ctx.shadowBlur = 0;
   }
 }
 
-function launch(x, y, heart){
-  const startX = (x === undefined) ? (W * 0.15 + Math.random() * W * 0.7) : x;
-  const targetY = (y === undefined) ? (H * 0.12 + Math.random() * H * 0.34) : y;
-  rockets.push(new Rocket(startX, targetY, heart));
+function launch(x, y, heart) {
+  rockets.push(new Rocket(x, y, heart));
 }
 
-/* =========================================================
-   3. ANIMATION LOOP
-   ========================================================= */
-function loop(){
-  // soft trail fade (keeps canvas transparent)
+function burst(count, delay) {
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => launch(undefined, undefined, Math.random() < 0.4), i * delay);
+  }
+}
+
+function loop() {
   ctx.globalCompositeOperation = 'destination-out';
-  ctx.fillStyle = 'rgba(0,0,0,0.14)';
+  ctx.fillStyle = 'rgba(0,0,0,0.18)';
   ctx.fillRect(0, 0, W, H);
   ctx.globalCompositeOperation = 'lighter';
 
-  // rockets
-  for (let i = rockets.length - 1; i >= 0; i--){
+  for (let i = rockets.length - 1; i >= 0; i--) {
     const r = rockets[i];
     r.update();
-    if (r.dead){ rockets.splice(i, 1); continue; }
+    if (r.dead) { rockets.splice(i, 1); continue; }
     r.draw();
   }
 
-  // particles
-  for (let i = particles.length - 1; i >= 0; i--){
+  for (let i = particles.length - 1; i >= 0; i--) {
     const p = particles[i];
-    p.px = p.x; p.py = p.y;
-    p.vx *= 0.982;
-    p.vy *= 0.982;
+    p.vx *= 0.98;
+    p.vy *= 0.98;
     p.vy += 0.035;
     p.x += p.vx;
     p.y += p.vy;
     p.life -= p.decay;
 
-    if (p.life <= 0){ particles.splice(i, 1); continue; }
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
 
-    const alpha = Math.max(0, p.life) * (p.sparkle ? (Math.random() * 0.6 + 0.4) : 1);
-
-    ctx.strokeStyle = p.color;
-    ctx.globalAlpha = alpha;
-    ctx.lineWidth = p.size;
-    ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(p.px, p.py);
-    ctx.lineTo(p.x, p.y);
-    ctx.stroke();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = Math.max(0, p.life);
+    ctx.fill();
   }
-
   ctx.globalAlpha = 1;
-  ctx.globalCompositeOperation = 'source-over';
   requestAnimationFrame(loop);
 }
 
-/* =========================================================
-   4. COUNTDOWN
-   ========================================================= */
-const now0 = new Date();
-const target = new Date(now0.getFullYear() + 1, 0, 1, 0, 0, 0);
-
-document.getElementById('yearLabel').textContent = target.getFullYear();
-
-const el = {
-  d: document.getElementById('cd-d'),
-  h: document.getElementById('cd-h'),
-  m: document.getElementById('cd-m'),
-  s: document.getElementById('cd-s')
-};
-const pad = n => String(n).padStart(2, '0');
-let autoOpened = false;
-
-function tickCountdown(){
-  const diff = target - new Date();
-
-  if (diff <= 0){
-    el.d.textContent = el.h.textContent = el.m.textContent = el.s.textContent = '00';
-    if (!autoOpened && !document.getElementById('gate').classList.contains('hide')){
-      autoOpened = true;
-      setTimeout(openWish, 800);
-    }
-    return;
-  }
-
-  const s = Math.floor(diff / 1000);
-  el.d.textContent = pad(Math.floor(s / 86400));
-  el.h.textContent = pad(Math.floor((s % 86400) / 3600));
-  el.m.textContent = pad(Math.floor((s % 3600) / 60));
-  el.s.textContent = pad(s % 60);
-}
-
-/* =========================================================
-   5. OPEN THE WISH
-   ========================================================= */
-const gate   = document.getElementById('gate');
-const party  = document.getElementById('party');
-const toast  = document.getElementById('toast');
+/* ================= 4. INSTANT OPEN ACTION ================= */
 let opened = false;
 let partyTimer = null;
 
-function openWish(){
+function openWish(e) {
+  if (e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
   if (opened) return;
   opened = true;
 
-  gate.classList.add('hide');
-  setTimeout(() => party.classList.add('show'), 350);
+  const gate = document.getElementById('gate');
+  const party = document.getElementById('party');
 
-  // reveal cards one by one
-  document.querySelectorAll('.card').forEach((card, i) => {
-    setTimeout(() => card.classList.add('in'), 900 + i * 420);
-  });
+  // Fade gate out smoothly
+  gate.style.opacity = '0';
+  gate.style.transform = 'scale(0.92)';
 
-  // opening fireworks volley
+  setTimeout(() => {
+    gate.style.display = 'none';
+    party.style.display = 'block';
+    
+    // trigger fade in
+    setTimeout(() => {
+      party.classList.add('show');
+      // reveal cards in rapid gentle sequence
+      document.querySelectorAll('.card').forEach((card, idx) => {
+        setTimeout(() => card.classList.add('in'), 120 * idx + 100);
+      });
+    }, 50);
+  }, 400);
+
+  // Big fireworks celebration immediately
   burst(5, 120);
-  setTimeout(() => launch(W * 0.5, H * 0.28, true), 500);
-  setTimeout(() => burst(4, 140), 900);
-  setTimeout(() => launch(undefined, undefined, true), 1500);
+  setTimeout(() => launch(W * 0.5, H * 0.28, true), 350);
+  setTimeout(() => burst(4, 150), 700);
 
-  // continuous celebration
+  // Continuous background fireworks
   partyTimer = setInterval(() => {
     if (document.hidden) return;
-    if (Math.random() < 0.75) launch(undefined, undefined, Math.random() < 0.3);
-  }, 1250);
+    launch(undefined, undefined, Math.random() < 0.35);
+  }, 1600);
+
+  // Start background melody on first user gesture
+  try {
+    startMusic();
+  } catch (err) {}
 }
 
-function burst(count, delay){
-  for (let i = 0; i < count; i++){
-    setTimeout(() => launch(undefined, undefined, Math.random() < 0.35),
-               delay * i + Math.random() * 250);
-  }
-}
-
-document.getElementById('openBtn').addEventListener('click', openWish);
-
-/* =========================================================
-   6. TAP THE SKY
-   ========================================================= */
-function tapSky(x, y){
+// Tap screen to spawn fireworks once opened
+document.addEventListener('pointerdown', (e) => {
   if (!opened) return;
-  launch(x, Math.max(60, Math.min(y, H * 0.72)), Math.random() < 0.35);
-}
-
-document.addEventListener('pointerdown', e => {
   if (e.target.closest('button')) return;
-  // only react on the sky / party background
-  tapSky(e.clientX, e.clientY);
+  launch(e.clientX, Math.max(80, Math.min(e.clientY, H * 0.75)), Math.random() < 0.4);
 });
 
-/* =========================================================
-   7. ACTION BUTTONS
-   ========================================================= */
-document.getElementById('heartBtn').addEventListener('click', e => {
-  e.stopPropagation();
-  launch(W * 0.5, H * 0.26, true);
-  setTimeout(() => launch(W * 0.3, H * 0.32, true), 260);
-  setTimeout(() => launch(W * 0.7, H * 0.32, true), 520);
-  toast.textContent = '💗 Three heart fireworks — one for each year I want with you.';
-});
-
-document.getElementById('moreBtn').addEventListener('click', e => {
-  e.stopPropagation();
-  burst(9, 150);
-  toast.textContent = '🎇 The whole sky is yours tonight, oun somlanh.';
-});
-
-/* =========================================================
-   8. SOFT MUSIC (synthesised — no audio files)
-   ========================================================= */
-let actx = null, musicOn = false, musicTimer = null;
-
-const MELODY = [
-  523.25, 659.25, 783.99, 659.25,
-  880.00, 783.99, 659.25, 587.33,
-  523.25, 659.25, 783.99, 987.77,
-  880.00, 783.99, 659.25, 523.25
-];
-let melodyIndex = 0;
-
-function playNote(freq, dur, when, vol){
-  const o = actx.createOscillator();
-  const g = actx.createGain();
-  o.type = 'sine';
-  o.frequency.value = freq;
-
-  // gentle music-box feel: fundamental + soft octave
-  const o2 = actx.createOscillator();
-  const g2 = actx.createGain();
-  o2.type = 'triangle';
-  o2.frequency.value = freq * 2;
-  g2.gain.value = 0.18;
-
-  g.gain.setValueAtTime(0.0001, when);
-  g.gain.linearRampToValueAtTime(vol, when + 0.03);
-  g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
-
-  o.connect(g);  g.connect(actx.destination);
-  o2.connect(g2); g2.connect(g);
-
-  o.start(when);  o.stop(when + dur + 0.05);
-  o2.start(when); o2.stop(when + dur + 0.05);
+function sendHeartVolley(e) {
+  if (e) e.stopPropagation();
+  launch(W * 0.5, H * 0.25, true);
+  setTimeout(() => launch(W * 0.3, H * 0.32, true), 220);
+  setTimeout(() => launch(W * 0.7, H * 0.32, true), 440);
+  document.getElementById('toast').textContent = '💖 Three heart fireworks launched for Mut Samaryy!';
 }
 
-function startMusic(){
-  if (!actx){
+function sendSkyVolley(e) {
+  if (e) e.stopPropagation();
+  burst(8, 140);
+  document.getElementById('toast').textContent = '✨ The entire sky is shining for you, oun somlanh!';
+}
+
+/* ================= 5. SWEET BACKGROUND MUSIC (Built-in WebAudio) ================= */
+let actx = null, musicOn = false, musicInterval = null;
+const NOTES = [523.25, 587.33, 659.25, 783.99, 880.00, 659.25, 783.99, 523.25];
+let nIdx = 0;
+
+function playTone(freq, dur) {
+  if (!actx) return;
+  const osc = actx.createOscillator();
+  const gain = actx.createGain();
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+  
+  const now = actx.currentTime;
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.linearRampToValueAtTime(0.06, now + 0.04);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+  osc.connect(gain);
+  gain.connect(actx.destination);
+  osc.start(now);
+  osc.stop(now + dur + 0.05);
+}
+
+function startMusic() {
+  if (!actx) {
     actx = new (window.AudioContext || window.webkitAudioContext)();
   }
   if (actx.state === 'suspended') actx.resume();
 
   musicOn = true;
-  melodyIndex = 0;
+  document.getElementById('musicBtn').textContent = '🔊';
+  clearInterval(musicInterval);
 
-  const step = 0.42;
-  musicTimer = setInterval(() => {
-    const t = actx.currentTime + 0.05;
-    const f = MELODY[melodyIndex % MELODY.length];
-    playNote(f, 0.55, t, 0.05);
-    // soft bass every 4th note
-    if (melodyIndex % 4 === 0) playNote(f / 4, 1.1, t, 0.035);
-    melodyIndex++;
-  }, step * 1000);
+  musicInterval = setInterval(() => {
+    playTone(NOTES[nIdx % NOTES.length], 0.6);
+    nIdx++;
+  }, 450);
 }
 
-function stopMusic(){
+function stopMusic() {
   musicOn = false;
-  clearInterval(musicTimer);
-  musicTimer = null;
+  document.getElementById('musicBtn').textContent = '🎵';
+  clearInterval(musicInterval);
 }
 
-document.getElementById('musicBtn').addEventListener('click', e => {
+document.getElementById('musicBtn').addEventListener('click&#39;, (e) => {
   e.stopPropagation();
-  const btn = e.currentTarget;
-  if (musicOn){
-    stopMusic();
-    btn.classList.remove('on');
-    btn.textContent = '🎵';
-  } else {
-    try {
-      startMusic();
-      btn.classList.add('on');
-      btn.textContent = '🔊';
-    } catch (err){
-      toast.textContent = '🎵 Tap once more — your browser needs a second tap to allow sound.';
-    }
-  }
+  if (musicOn) stopMusic();
+  else startMusic();
 });
 
-/* =========================================================
-   9. INIT
-   ========================================================= */
-window.addEventListener('resize&#39;, resize);
+/* Init */
 resize();
 loop();
-tickCountdown();
-setInterval(tickCountdown, 1000);
-
-// a little ambient firework on the gate (subtle)
-setInterval(() => {
-  if (!opened && !document.hidden){
-    launch(undefined, undefined, false);
-  }
-}, 4200);
 </script>
 </body>
 </html>
